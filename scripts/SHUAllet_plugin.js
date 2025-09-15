@@ -436,7 +436,7 @@ const isTimeLockScript = (script) => {
 
 const isOutputSpent = async (txid, vout = 0) => {
     try {
-        const url = `https://api.bitails.io/tx/${txid}/output/${vout}`;
+        const url = `https://api.bitails.io/tx/${txid}/output/${vout}/status`;
         const response = await fetch(url);
         const data = await response.json();
         return data.spent; // Bitails API returns a "spent" boolean
